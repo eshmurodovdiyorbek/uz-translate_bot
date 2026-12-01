@@ -27,15 +27,16 @@ BTN_TRANSLATE_UZ= {
     3: "Translate into uzbek"
 }
 BTN_TRANSLATE_RU= {
-    1: "Перевести на узбекский",
+    1: "Rus tiliga tarjima",
     2: "Перевести на руский",
-    3: "Перевести на английский"
+    3: "Translate into Russian"
 }
 BTN_TRANSLATE_EN= {
-    1: "Translate into uzbek",
-    2: "Translate into russian",
-    3: "Translate into english"}
-BTN_LANG_UZ =  "Uzbek tili"
+    1: "Ingliz tiliga tarjima",
+    2: "Перевести на английский",
+    3: "Translate into english"
+}
+BTN_LANG_UZ = "Uzbek tili"
 BTN_LANG_RU = "Русский язык"
 BTN_LANG_EN = "English language"
 TRANSLATE_LANG_CODE = {
@@ -48,12 +49,18 @@ LANGUAGE_CODE = {
     2: "ru",
     3: "en",
 }
-TEXT_LANG_WARNING = "Iltimos tillardan birini tanlang!\nПожалуйста , выберите один из языков!\nPlease , select one of the  language!"
+TEXT_LANG_WARNING = {
+    1: "Iltimos, tillardan birini tanlang!",
+    2: "Пожалуйста, выберите один из языков!",
+    3: "Please select one of the languages!"
+}
+
 TEXT_ENTER_FIRST_NAME = {
     1: "Ismingizni kiriting!",
     2: "Введите ваше имя!",
-    3: "Enter your name!"
+    3: "Enter your first name!"
 }
+
 TEXT_ENTER_LAST_NAME = {
     1: "Familiyangizni kiriting!",
     2: "Введите свою фамилию!",
