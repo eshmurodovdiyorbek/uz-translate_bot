@@ -39,15 +39,10 @@ BTN_TRANSLATE_EN= {
 BTN_LANG_UZ = "Uzbek tili"
 BTN_LANG_RU = "Русский язык"
 BTN_LANG_EN = "English language"
-TRANSLATE_LANG_CODE = {
-    1: "UZ",
-    2: "RU",
-    3: "EN"
-}
-LANGUAGE_CODE = {
-    1: "uz",
-    2: "ru",
-    3: "en",
+TRANSLATE_LANGUAGES = {
+    "uz": "o‘zbek tiliga",
+    "ru": "rus tiliga",
+    "en": "ingliz tiliga"
 }
 TEXT_LANG_WARNING = {
     1: "Iltimos, tillardan birini tanlang!",
