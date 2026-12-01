@@ -24,3 +24,15 @@ Tarjima qilingan mant:
 prompt=PromptTemplate(input_variables=["text","target_language"],template=template)
 chain = prompt | llm
 response=chain.invoke({"english":"Kiss me hard before you go Summertime sadness"})
+def translate_text(text,target_language):
+    language = TRANSLATE_LANGUAGES.get(target_language)
+
+    if language is None:
+        raise ValueError("Noto`g`ri tarjima tilni tanlandi")
+
+    response = chain.invoke({
+        "text":text,
+        "target_language":target_language,
+    })
+
+    return response.content
