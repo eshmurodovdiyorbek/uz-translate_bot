@@ -70,7 +70,7 @@ BTN_ABOUT_BOT = {
     3: "ℹ️ About bot"
 }
 ABOUT_BOT = {
-    1: "Salom men translate bot\nSizga istalgan matn va PDF,DOCX fayllarni\nEnglish , Rus tili , va Uzbek tilida tarjima qilib berama",
+    1: "Salom men translate bot\nSizga istalgan matn va PDF,DOCX fayllarni\nEnglish , Rus tili , va Uzbek tilida tarjima qilib beraman",
     2: "Здравствуйте, я бот-переводчик.\nЯ могу переводить любой текст, а также файлы PDF и DOCX и\nна  английский, русский и узбекский языки.",
     3: "Hello, I am a translation bot.\nI can translate any text, as well as PDF and DOCX file,\nalso English, Russian, and Uzbek languages."
 }
