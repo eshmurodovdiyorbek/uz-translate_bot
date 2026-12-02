@@ -32,12 +32,6 @@ Tarjima qilingan mant:
 """
 prompt=PromptTemplate(input_variables=["text","target_language"],template=template)
 chain = prompt | llm
-response = chain.invoke({
-    "text": "Hello, how are you?",
-    "target_language": "tatar  tiliga"
-})
-
-print(response.content)
 def translate_text(text,target_language):
     language = TRANSLATE_LANGUAGES.get(target_language)
 
@@ -46,7 +40,7 @@ def translate_text(text,target_language):
 
     response = chain.invoke({
         "text":text,
-        "target_language":target_language,
+        "target_language":language,
     })
 
     return response.content
