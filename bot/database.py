@@ -55,6 +55,41 @@ def translate_tables():
         cursor.close()
         conn.close()
 
+def add_user(telegram_id, username=None,first_name=None,last_name=None):
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+                  INSERT INTO users (
+                      telegram_id,
+                      username,
+                      first_name,
+                      last_name
+                  )
+                  VALUES (%s, %s, %s, %s)
+
+                  ON CONFLICT (telegram_id)
+                  DO UPDATE SET
+                      username = EXCLUDED.username,
+                      first_name = EXCLUDED.first_name,
+                      last_name = EXCLUDED.last_name
+
+                  RETURNING id
+              """, (
+            telegram_id,
+            username,
+            first_name,
+            last_name
+        ))
+        user_id = cursor.fetchone()[0]
+        conn.commit()
+
+        return user_id
+    finally:
+        cursor.close()
+        conn.close()
+
 if __name__ == "__main__":
     translate_tables()
     print("Tables created")
