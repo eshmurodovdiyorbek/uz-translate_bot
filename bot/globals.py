@@ -81,3 +81,13 @@ BTN_BACK ={
     2: "⬅️ Назад",
     3: "⬅️ Back"
 }
+BTN_TRANSLATE = {
+    1: "🌐 Tarjima",
+    2: "🌐 Перевод",
+    3: "🌐 Translation"
+}
+BTN_HISTORY = {
+    1: "📚 Tarjimalar tarixi",
+    2: "📚 История переводов",
+    3: "📚 Translation history"
+}
