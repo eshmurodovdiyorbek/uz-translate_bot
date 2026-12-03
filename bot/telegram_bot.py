@@ -6,7 +6,7 @@ from fastapi import FastAPI , Request
 from dotenv import load_dotenv
 
 from services import main_menu
-
+from services import language_menu,choose_laguage_message,welcome_message
 load_dotenv()
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 PUBLIC_URL = os.getenv("PUBLIC_URL")
@@ -51,14 +51,15 @@ async def webhook(request: Request):
 
     if text == "/start":
 
-        keyboard = main_menu(1)
+        keyboard = language_menu()
 
         requests.post(
             f"{BASE_URL}/sendMessage",
             json={
                 "chat_id": chat_id,
-                "text": "Assalomu alaykum! UzTranslate botiga xush kelibsiz!",
-                "reply_markup": keyboard
+                "text": ("Assalomu alaykum! UzTranslate botiga xush kelibsiz!\n\n",
+                        + choose_laguage_message(1)
+                         ), "reply_markup":keyboard
             },
             timeout=10
         )
