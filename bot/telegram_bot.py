@@ -5,8 +5,11 @@ import requests
 from fastapi import FastAPI , Request
 from dotenv import load_dotenv
 
-from services import main_menu
-from services import language_menu,choose_language_message,welcome_message
+from services import (language_menu,
+                      choose_language_message,
+                      welcome_message,
+                      first_name,
+                      last_name)
 load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 PUBLIC_URL = os.getenv("PUBLIC_URL")
