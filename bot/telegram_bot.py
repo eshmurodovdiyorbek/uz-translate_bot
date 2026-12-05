@@ -57,7 +57,7 @@ async def webhook(request: Request):
             f"{BASE_URL}/sendMessage",
             json={
                 "chat_id": chat_id,
-                "text": ("Assalomu alaykum! UzTranslate botiga xush kelibsiz!\n\n",
+                "text": ("Assalomu alaykum! \nUzTranslate botiga xush kelibsiz!\n\n"
                          + choose_language_message(1)
                          ), "reply_markup":keyboard
             },
