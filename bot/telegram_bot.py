@@ -6,11 +6,11 @@ from fastapi import FastAPI , Request
 from dotenv import load_dotenv
 
 from services import main_menu
-from services import language_menu,choose_laguage_message,welcome_message
+from services import language_menu,choose_language_message,welcome_message
 load_dotenv()
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 PUBLIC_URL = os.getenv("PUBLIC_URL")
-BASE_URL = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}"
+BASE_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -58,7 +58,7 @@ async def webhook(request: Request):
             json={
                 "chat_id": chat_id,
                 "text": ("Assalomu alaykum! UzTranslate botiga xush kelibsiz!\n\n",
-                        + choose_laguage_message(1)
+                         + choose_language_message(1)
                          ), "reply_markup":keyboard
             },
             timeout=10

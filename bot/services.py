@@ -8,7 +8,7 @@ def welcome_message(interface_language):
     }
     return welcome_message[interface_language]
 
-def choose_laguage_message(interface_language):
+def choose_language_message(interface_language):
     return CHOOSE_LANG[interface_language]
 
 def language_menu():
