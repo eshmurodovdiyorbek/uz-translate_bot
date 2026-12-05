@@ -1,12 +1,12 @@
 from globals import *
 
 def welcome_message(interface_language):
-    welcome_message = {
+    message = {
         1: WELCOME_UZ,
         2: WELCOME_RU,
         3: WELCOME_EN
     }
-    return welcome_message[interface_language]
+    return message[interface_language]
 
 def choose_language_message(interface_language):
     return CHOOSE_LANG[interface_language]
@@ -79,6 +79,24 @@ def translation_result(target_language,insterface_language):
         "en": CHOOSE_TRANSLATE_EN
     }
     return result_table[target_language][insterface_language]
+
+def choose_target_message(interface_language):
+    return TEXT_CHOOSE_TARGET[interface_language]
+
+def send_text_message(interface_language):
+    return TEXT_SEND_TEXT[interface_language]
+
+def translation_message(interface_language):
+    return TEXT_TRANSLATING[interface_language]
+
+def registered_message(interface_language):
+    return TEXT_REGISTERED[interface_language]
+
+def empty_history_message(interface_language):
+    return TEXT_EMPTY_HISTORY[interface_language]
+
+def settings_message(interface_language):
+    return TEXT_SETTINGS[interface_language]
 
 def back_menu(interface_language):
 
