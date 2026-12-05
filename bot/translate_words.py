@@ -1,20 +1,16 @@
 import os
 from pathlib import Path
+
 from langchain_core.prompts import PromptTemplate
 from langchain_groq import ChatGroq
-from globals import *
+
+from globals import TRANSLATE_LANGUAGES
 from dotenv import load_dotenv
 
-env_path = Path(__file__).resolve().parent.parent / ".env"
+BASE_DIR = Path(__file__).resolve().parent.parent
+ENV_PATH = BASE_DIR / "env"
+load_dotenv(dotenv_path=ENV_PATH,override=True)
 
-print("ENV manzili:", env_path)
-print("ENV fayli mavjud:", env_path.is_file())
-
-loaded = load_dotenv(dotenv_path=env_path, override=True)
-
-print("ENV yuklandi:", loaded)
-print("API mavjud:", bool(os.getenv("GROQ_API_KEY")))
-llm = ChatGroq(model_name="openai/gpt-oss-120b",temperature=0.2)
 
 template = """
 Sen professional tarjimon AI yordamchisan.Quyidagi matnning manba tilini o`zing aniqla.
@@ -30,14 +26,25 @@ Qoidalar:
 Tarjima qilingan mant:
 {text}
 """
-prompt=PromptTemplate(input_variables=["text","target_language"],template=template)
-chain = prompt | llm
+prompt=PromptTemplate(
+    input_variables=["text","target_language"],
+    template=template
+)
+
+
 def translate_text(text,target_language):
     language = TRANSLATE_LANGUAGES.get(target_language)
 
     if language is None:
         raise ValueError("Noto`g`ri tarjima tilni tanlandi")
 
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError("AI token topilmadi.")
+
+    llm = ChatGroq(model_name="openai/gpt-oss-120b", temperature=0.2)
+    chain = prompt | llm
     response = chain.invoke({
         "text":text,
         "target_language":language,
